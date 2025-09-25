@@ -99,11 +99,6 @@ const CamelliaFlower: FC<CamelliaFlowerProps> = ({
     }
   }
 
-  // Debug logging
-  const hiddenPetals = visiblePetals.filter(p => !p.isVisible)
-  if (hiddenPetals.length > 0) {
-    console.log(`🌸 CamelliaFlower: ${hiddenPetals.length} hidden petals:`, hiddenPetals.map(p => `L${p.layerIndex}P${p.petalIndex}`))
-  }
 
   return (
     <svg 
@@ -162,10 +157,6 @@ const CamelliaFlower: FC<CamelliaFlowerProps> = ({
                 p => p.layerIndex === layerIndex && p.petalIndex === petalIndex
               )
               
-              // Debug: Log when we're checking petals
-              if (petalState && !petalState.isVisible) {
-                console.log(`🔍 Checking petal L${layerIndex}P${petalIndex}: isVisible=${petalState.isVisible}, isFalling=${petalState.isFalling}`)
-              }
               
               if (!petalState?.isVisible && !petalState?.isFalling) return null
 

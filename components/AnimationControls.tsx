@@ -147,7 +147,6 @@ const AnimationControls = ({
   onResetFlower
 }: AnimationControlsProps) => {
   const handleUpdate = (key: keyof TimeSettings, value: TimeConfig) => {
-    console.log('AnimationControls: Handling update:', key, value) // Debug log
     onUpdateSettings(key, value)
   }
 

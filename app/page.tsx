@@ -99,9 +99,6 @@ export default function Home() {
             savedState[0]?.isVisible !== undefined) {
           
           const fallenCount = savedState.filter(p => !p.isVisible).length
-          console.log(`🌸 RESTORED: ${fallenCount} fallen petals`)
-          console.log('Sample restored petals:', savedState.slice(0, 10))
-          console.log('Fallen petals:', savedState.filter(p => !p.isVisible).map(p => `L${p.layerIndex}P${p.petalIndex}`))
           setVisiblePetals(savedState)
           setIsMounted(true)
           return
@@ -166,7 +163,7 @@ export default function Home() {
       }))
       const fallenCount = essentialState.filter(p => !p.isVisible).length
       localStorage.setItem('camellia-flower-state', JSON.stringify(essentialState))
-      console.log(`💾 Auto-saved: ${fallenCount} fallen petals`)
+      // Auto-saved silently
     }, 1000)
 
     return () => clearTimeout(timeoutId)
@@ -204,7 +201,7 @@ export default function Home() {
       const randomIndex = Math.floor(Math.random() * visiblePetalIndices.length)
       const selectedPetal = visiblePetalIndices[randomIndex]
 
-      console.log('Petal falling: Layer', selectedPetal.layerIndex, 'Petal', selectedPetal.petalIndex)
+      // Petal falling animation started
 
       // Start the falling animation
       setVisiblePetals(prev => prev.map((petal, index) => {
